@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Coro Virtual</title>
+<link rel="stylesheet" href="estilo.css"><style>.combo:has(#tc-baixa),[data-ext="mp3"],[data-ext="wav"]{display:none!important}#voltar{font-size:15px;color:inherit;display:inline-block;padding:10px 0}</style></head><body>
+<header><div><a id="voltar" href="./">‹ Músicas</a><h1 id="titulo">Coro Virtual</h1><p id="credito"></p></div>
+<nav id="lnk-banco" aria-label="Outras telas" hidden><a href="pecas.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg><span>Músicas<span class="lg"> e partituras</span></span></a><a href="banco.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span class="lg">Banco de </span>Vozes</span></a></nav>
+<div class="seg" id="vista" role="group" aria-label="Partitura"><button data-v="minha">Minha voz</button><button data-v="todas">Todas</button></div></header>
+<nav id="naipes" role="group" aria-label="Escolha seu naipe"></nav>
+<div id="palco"><main id="partitura" aria-label="Partitura"></main>
+<div id="clave" aria-hidden="true"></div><div id="agora" aria-hidden="true"></div><button id="tira-sel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Desmarcar trecho</button></div>
+<footer>
+ <div id="letra" aria-hidden="true"></div>
+ <input type="range" id="linha" min="0" max="1000" value="0" aria-label="Posição na música">
+ <div class="cmd">
+  <button id="nota" class="sec" title="Ouvir a próxima nota da minha voz">Dar a nota</button>
+  <button id="inicio" class="ic" aria-label="Voltar ao começo da música" title="Voltar ao começo da música"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button>
+  <button id="volta" class="ic" aria-label="Voltar um compasso"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="play" aria-label="Tocar"><svg viewBox="0 0 24 24"><path class="p1" d="M8 5l11 7-11 7z"/><path class="p2" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <button id="avanca" class="ic" aria-label="Avançar um compasso"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="forma" class="sec"></button>
+ </div>
+ <div id="onde"></div>
+ <div class="mesa">
+  <div class="gr" role="group" aria-labelledby="m-eu"><span id="m-eu">Minha voz</span><div class="tri" id="eu"><button data-eu="voz">Voz</button><button data-eu="piano">Piano</button><button data-eu="muda">Muda</button></div></div>
+  <div class="gr" role="group" aria-labelledby="m-ou"><span id="m-ou">Outras vozes</span><div class="tri" id="ou"><button data-ou="voz">Voz</button><button data-ou="piano">Piano</button><button data-ou="muda">Muda</button></div></div>
+  <div class="gr dv" id="divisi" role="group" aria-labelledby="m-dv" hidden><span><b id="m-dv"></b><button id="dv-ir"></button></span><div class="tri"><button data-dv="duas">As duas</button><button data-dv="cima">Linha de cima</button><button data-dv="baixo">Linha de baixo</button></div></div>
+  <div class="gr an" role="group" aria-labelledby="m-an"><span id="m-an">Andamento</span><div class="tri"><button data-bpm="-10" class="sal" aria-label="Dez a menos">−10</button><button data-bpm="-5" class="sal" aria-label="Cinco a menos">−5</button><button data-bpm="-1" aria-label="Um a menos">−</button><button data-aba="tempo" aria-expanded="false" aria-controls="p-tempo"><b id="r-tempo"></b></button><button data-bpm="1" aria-label="Um a mais">+</button><button data-bpm="5" class="sal" aria-label="Cinco a mais">+5</button><button data-bpm="10" class="sal" aria-label="Dez a mais">+10</button></div></div>
+ </div>
+ <div class="abas"><button data-aba="mix" aria-expanded="false" aria-controls="p-mix"><small>Volume de cada voz</small><b id="r-mix"></b></button><button data-aba="trecho" aria-expanded="false" aria-controls="p-trecho"><small>Repetir trecho</small><b id="r-trecho"></b></button><button data-aba="praticar" aria-expanded="false" aria-controls="p-praticar"><small>Minha prática</small><b id="r-praticar"></b></button><button data-aba="obs" aria-expanded="false" aria-controls="p-obs"><small>Do regente</small><b id="r-obs"></b></button><button data-aba="baixar" aria-expanded="false" aria-controls="p-baixar"><small>Baixar áudio</small><b id="r-baixar"></b></button><button data-aba="corrigir" id="b-corrigir" hidden aria-expanded="false" aria-controls="p-corrigir"><small>Saiu algo errado?</small><b id="r-corrigir">Corrigir</b></button></div>
+ <section class="painel" id="p-mix" hidden>
+  <div class="fichas" id="prontos" role="group" aria-label="Equilíbrio das vozes"><button data-p="destaque">Minha em destaque</button><button data-p="so">Só a minha</button><button data-p="sem">Sem a minha</button><button data-p="iguais">Todas iguais</button><button data-p="meu">Meu mix</button></div>
+  <div id="vols"></div>
+ </section>
+ <section class="painel" id="p-tempo" hidden>
+  <div class="passo"><button data-bpm="-5">−5</button><button data-bpm="-1" aria-label="Um a menos">−</button><output id="velo"></output><button data-bpm="1" aria-label="Um a mais">+</button><button data-bpm="5">+5</button></div>
+  <input type="range" id="vel" step="1" aria-label="Andamento em batidas por minuto">
+  <div class="fichas centro"><button data-vel="60">Bem lento</button><button data-vel="80">Lento</button><button data-vel="100">Original</button></div>
+ </section>
+ <section class="painel" id="p-trecho" hidden>
+  <p id="dica"></p>
+  <div id="limites" hidden><div class="passo tr"><span>Do compasso</span><button data-l="0,-1" aria-label="Começar um compasso antes">−</button><output id="l0"></output><button data-l="0,1" aria-label="Começar um compasso depois">+</button></div><div class="passo tr"><span>Até o compasso</span><button data-l="1,-1" aria-label="Terminar um compasso antes">−</button><output id="l1"></output><button data-l="1,1" aria-label="Terminar um compasso depois">+</button></div></div>
+  <div class="fichas centro"><button id="frase">Repetir esta frase</button><button id="limpa" hidden>Parar de repetir</button></div>
+ </section>
+ <section class="painel" id="p-praticar" hidden>
+  <div class="cabp"><p id="pr-conta"></p><button id="pr-guarda" class="cheio"></button></div>
+  <ul class="itens" id="pr-lista"></ul>
+ </section>
+ <section class="painel" id="p-obs" hidden>
+  <ul class="itens" id="ob-lista"></ul>
+  <form id="ob-form" hidden><label for="ob-texto" id="ob-onde"></label><textarea id="ob-texto" rows="2" maxlength="400" placeholder="Ex.: cantar piano e respirar juntos antes do Natal"></textarea>
+   <div class="fichas centro"><select id="ob-para" aria-label="Para quem"></select><button type="submit" class="forte" id="ob-salva">Guardar observação</button><button type="button" id="ob-desiste" hidden>Cancelar</button></div></form>
+ </section>
+ <section class="painel" id="p-baixar" hidden>
+  <p id="q-baixar"></p>
+  <div class="baixa" role="group" aria-label="O que baixar"><button data-bx="so"><b>Só a voz</b><small>sem mais nada</small></button><button data-bx="piano"><b>Voz + piano</b><small>piano toca as outras vozes</small></button><button data-bx="coro"><b>Voz + coro</b><small>as outras vozes cantam</small></button><button data-bx="acomp" hidden><b>Só o piano</b><small>para cantar junto</small></button></div>
+  <div class="combo"><h3>Escolher as vozes</h3><div class="fichas" id="cb" role="group" aria-label="Vozes do arquivo"></div><button id="cb-baixa" class="cheio"></button></div>
+  <div class="combo"><h3>Todas as combinações</h3><p id="tc-txt"></p><button id="tc-baixa" class="cheio"></button></div>
+  <div class="lin bx"><label for="fundo">Volume do piano ou coro</label><input type="range" id="fundo" min="10" max="100" step="5"><output id="o-fundo"></output></div>
+  <div class="fichas centro" role="group" aria-label="Tipo de arquivo"><button data-ext="mp3">MP3</button><button data-ext="wav">WAV</button></div>
+ </section>
+ <section class="painel" id="p-corrigir" hidden>
+  <div class="passo tr"><button data-cc="-1" aria-label="Compasso anterior">−</button><output id="c-onde"></output><button data-cc="1" aria-label="Próximo compasso">+</button></div>
+  <div class="tri modo" role="group" aria-label="O que corrigir"><button data-mc="notas">Notas e letra</button><button data-mc="cortes">Cortes e respirações</button></div>
+  <div id="c-notas"></div>
+  <div id="c-cortes" hidden><div class="fichas centro" role="group" aria-label="O que marcar"><button data-fer="c">Corte</button><button data-fer="r">Respiração</button></div><div id="c-col"></div></div>
+  <p id="c-dica"></p>
+  <label class="caixa"><input type="checkbox" id="c-todas" checked> <span id="c-ttodas"></span></label>
+  <div class="fichas centro"><button id="c-ouvir">Ouvir no piano</button><button id="c-desfaz">Desfazer tudo</button><button id="c-canta" class="forte">Cantar de novo</button></div>
+ </section>
+</footer>
+<div id="aviso" role="status"></div>
+<script src="cofre.js"></script><script>COFRE.abre().then(ok=>{if(!ok)return location.replace("./");const s=document.createElement("script");s.src="app.js";document.body.append(s)})</script></body></html>
